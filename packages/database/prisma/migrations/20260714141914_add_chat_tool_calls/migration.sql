@@ -1,0 +1,2 @@
+-- RenameIndex
+ALTER INDEX "flight_scrape_runs_provider_source_airport_direction_scraped_at" RENAME TO "flight_scrape_runs_provider_source_airport_direction_scrape_idx";

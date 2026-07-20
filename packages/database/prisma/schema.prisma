@@ -1,0 +1,306 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Country {
+  id            Int      @id
+  code          String   @unique @db.VarChar(2)
+  name          String
+  continent     String   @db.VarChar(2)
+  wikipediaLink String?  @map("wikipedia_link")
+  keywords      String?
+
+  regions Region[]
+  airports Airport[]
+  navaids  Navaid[]
+
+  @@map("countries")
+}
+
+model Region {
+  id            Int     @id
+  code          String  @unique
+  localCode     String? @map("local_code")
+  name          String
+  continent     String  @db.VarChar(2)
+  isoCountry    String  @map("iso_country") @db.VarChar(2)
+  wikipediaLink String? @map("wikipedia_link")
+  keywords      String?
+
+  country  Country   @relation(fields: [isoCountry], references: [code])
+  airports Airport[]
+
+  @@map("regions")
+}
+
+model Airport {
+  id               Int      @id
+  ident            String   @unique
+  type             String
+  name             String
+  latitudeDeg      Decimal? @map("latitude_deg") @db.Decimal(10, 7)
+  longitudeDeg     Decimal? @map("longitude_deg") @db.Decimal(10, 7)
+  elevationFt      Int?     @map("elevation_ft")
+  continent        String?  @db.VarChar(2)
+  isoCountry       String   @map("iso_country") @db.VarChar(2)
+  isoRegion        String?  @map("iso_region")
+  municipality     String?
+  scheduledService String   @map("scheduled_service")
+  icaoCode         String?  @map("icao_code")
+  iataCode         String?  @map("iata_code") @db.VarChar(3)
+  gpsCode          String?  @map("gps_code")
+  localCode        String?  @map("local_code")
+  homeLink         String?  @map("home_link")
+  wikipediaLink    String?  @map("wikipedia_link")
+  keywords         String?
+
+  country    Country            @relation(fields: [isoCountry], references: [code])
+  region     Region?            @relation(fields: [isoRegion], references: [code])
+  frequencies AirportFrequency[]
+  runways    Runway[]
+  comments   AirportComment[]
+  navaids    Navaid[]
+
+  @@index([isoCountry])
+  @@index([isoRegion])
+  @@index([iataCode])
+  @@map("airports")
+}
+
+model AirportFrequency {
+  id           Int      @id
+  airportRef   Int      @map("airport_ref")
+  airportIdent String   @map("airport_ident")
+  type         String
+  description  String?
+  frequencyMhz Decimal? @map("frequency_mhz") @db.Decimal(8, 3)
+
+  airport Airport @relation(fields: [airportRef], references: [id])
+
+  @@index([airportRef])
+  @@map("airport_frequencies")
+}
+
+model Runway {
+  id                       Int      @id
+  airportRef               Int      @map("airport_ref")
+  airportIdent             String   @map("airport_ident")
+  lengthFt                 Int?     @map("length_ft")
+  widthFt                  Int?     @map("width_ft")
+  surface                  String?
+  lighted                  Int
+  closed                   Int
+  leIdent                  String?  @map("le_ident")
+  leLatitudeDeg            Decimal? @map("le_latitude_deg") @db.Decimal(10, 7)
+  leLongitudeDeg           Decimal? @map("le_longitude_deg") @db.Decimal(10, 7)
+  leElevationFt            Int?     @map("le_elevation_ft")
+  leHeadingDegT            Decimal? @map("le_heading_degT") @db.Decimal(5, 2)
+  leDisplacedThresholdFt   Int?     @map("le_displaced_threshold_ft")
+  heIdent                  String?  @map("he_ident")
+  heLatitudeDeg            Decimal? @map("he_latitude_deg") @db.Decimal(10, 7)
+  heLongitudeDeg           Decimal? @map("he_longitude_deg") @db.Decimal(10, 7)
+  heElevationFt            Int?     @map("he_elevation_ft")
+  heHeadingDegT            Decimal? @map("he_heading_degT") @db.Decimal(5, 2)
+  heDisplacedThresholdFt   Int?     @map("he_displaced_threshold_ft")
+
+  airport Airport @relation(fields: [airportRef], references: [id])
+
+  @@index([airportRef])
+  @@map("runways")
+}
+
+model AirportComment {
+  id             Int      @id
+  threadRef      Int?     @map("thread_ref")
+  airportRef     Int      @map("airport_ref")
+  airportIdent   String   @map("airport_ident")
+  date           DateTime
+  memberNickname String?  @map("member_nickname")
+  subject        String?
+  body           String?
+
+  airport Airport @relation(fields: [airportRef], references: [id])
+
+  @@index([airportRef])
+  @@map("airport_comments")
+}
+
+model Navaid {
+  id                   Int      @id
+  filename             String?
+  ident                String
+  name                 String
+  type                 String
+  frequencyKhz         Int?     @map("frequency_khz")
+  latitudeDeg          Decimal? @map("latitude_deg") @db.Decimal(10, 7)
+  longitudeDeg         Decimal? @map("longitude_deg") @db.Decimal(10, 7)
+  elevationFt          Int?     @map("elevation_ft")
+  isoCountry           String?  @map("iso_country") @db.VarChar(2)
+  dmeFrequencyKhz      Int?     @map("dme_frequency_khz")
+  dmeChannel           String?  @map("dme_channel")
+  dmeLatitudeDeg       Decimal? @map("dme_latitude_deg") @db.Decimal(10, 7)
+  dmeLongitudeDeg      Decimal? @map("dme_longitude_deg") @db.Decimal(10, 7)
+  dmeElevationFt       Int?     @map("dme_elevation_ft")
+  slavedVariationDeg   Decimal? @map("slaved_variation_deg") @db.Decimal(5, 2)
+  magneticVariationDeg Decimal? @map("magnetic_variation_deg") @db.Decimal(5, 2)
+  usageType            String?  @map("usage_type")
+  power                String?
+  associatedAirport    String?  @map("associated_airport")
+
+  country Country? @relation(fields: [isoCountry], references: [code])
+  airport Airport? @relation(fields: [associatedAirport], references: [ident])
+
+  @@index([isoCountry])
+  @@index([associatedAirport])
+  @@map("navaids")
+}
+
+enum FlightDirection {
+  DEPARTURE
+  ARRIVAL
+}
+
+model FlightScrapeRun {
+  id              Int              @id @default(autoincrement())
+  provider        String           @default("krk-airport") @map("provider")
+  sourceAirport   String           @map("source_airport") @db.VarChar(3)
+  direction       FlightDirection
+  scrapedAt       DateTime         @default(now()) @map("scraped_at")
+  sourceUpdatedAt DateTime?        @map("source_updated_at")
+  flightCount     Int              @map("flight_count")
+  status          String
+  errorMessage    String?          @map("error_message")
+
+  @@index([provider, sourceAirport, direction, scrapedAt])
+  @@map("flight_scrape_runs")
+}
+
+model Flight {
+  id                Int             @id @default(autoincrement())
+  provider          String          @default("krk-airport") @map("provider")
+  sourceId          Int             @map("source_id")
+  sourceFlightId    Int             @map("source_flight_id")
+  sourceAirport     String          @map("source_airport") @db.VarChar(3)
+  direction         FlightDirection
+  flightNo          String          @map("flight_no")
+  scheduledDatetime DateTime        @map("scheduled_datetime")
+  scheduledDate     String          @map("scheduled_date")
+  scheduledTime     String          @map("scheduled_time")
+  expectedDatetime  DateTime?       @map("expected_datetime")
+  airline           String?
+  airlineIcao       String?         @map("airline_icao")
+  delayed           Boolean         @default(false)
+  delay             String?
+  terminal          String?
+  checkInNo         String?         @map("check_in_no")
+  gateId            Int?            @map("gate_id")
+  destination       String?
+  destinationIata   String?         @map("destination_iata") @db.VarChar(3)
+  origin            String?
+  originIata        String?         @map("origin_iata") @db.VarChar(3)
+  isCancelled       Boolean         @default(false) @map("is_cancelled")
+  statusPl          String?         @map("status_pl")
+  statusEn          String?         @map("status_en")
+  price             Decimal?        @db.Decimal(10, 2)
+  currency          String?         @db.VarChar(3)
+  scrapedAt         DateTime        @default(now()) @map("scraped_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+
+  @@unique([provider, sourceId])
+  @@index([sourceAirport, direction, scheduledDatetime])
+  @@index([destinationIata])
+  @@index([flightNo])
+  @@map("flights")
+}
+
+model ChatSession {
+  id        String         @id @default(uuid())
+  title     String         @default("Nowa rozmowa")
+  context   Json?
+  createdAt DateTime       @default(now()) @map("created_at")
+  updatedAt DateTime       @updatedAt @map("updated_at")
+  deletedAt DateTime?      @map("deleted_at")
+  messages  ChatMessage[]
+  toolCalls ChatToolCall[]
+
+  @@map("chat_sessions")
+}
+
+model ChatMessage {
+  id        String      @id @default(uuid())
+  sessionId String      @map("session_id")
+  role      String
+  content   String
+  createdAt DateTime    @default(now()) @map("created_at")
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@map("chat_messages")
+}
+
+model TourScrapeRun {
+  id              Int      @id @default(autoincrement())
+  provider        String   @map("provider")
+  scrapeScope     String   @map("scrape_scope")
+  scrapedAt       DateTime @default(now()) @map("scraped_at")
+  sourceUpdatedAt DateTime? @map("source_updated_at")
+  tourCount       Int      @map("tour_count")
+  status          String
+  errorMessage    String?  @map("error_message")
+
+  @@index([provider, scrapeScope, scrapedAt])
+  @@map("tour_scrape_runs")
+}
+
+model Tour {
+  id                 Int       @id @default(autoincrement())
+  provider           String    @map("provider")
+  sourceId           String    @map("source_id")
+  title              String
+  offerType          String?   @map("offer_type")
+  destinationCountry String?   @map("destination_country")
+  destinationRegion  String?   @map("destination_region")
+  destinationCity    String?   @map("destination_city")
+  departureCity      String?   @map("departure_city")
+  departureAirport   String?   @map("departure_airport")
+  departureDate      DateTime? @map("departure_date")
+  returnDate         DateTime? @map("return_date")
+  durationDays       Int?      @map("duration_days")
+  price              Decimal?  @db.Decimal(10, 2)
+  pricePerPerson     Decimal?  @map("price_per_person") @db.Decimal(10, 2)
+  currency           String?   @db.VarChar(3)
+  mealType           String?   @map("meal_type")
+  hotelRating        Decimal?  @map("hotel_rating") @db.Decimal(3, 1)
+  transportType      String?   @map("transport_type")
+  offerUrl           String    @map("offer_url")
+  imageUrl           String?   @map("image_url")
+  scrapedAt          DateTime  @default(now()) @map("scraped_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  @@unique([provider, sourceId])
+  @@index([destinationCountry, departureDate])
+  @@index([provider, price])
+  @@map("tours")
+}
+
+model ChatToolCall {
+  id          String      @id
+  sessionId   String      @map("session_id")
+  toolName    String      @map("tool_name")
+  input       Json
+  output      String?     @db.Text
+  status      String
+  error       String?     @db.Text
+  agentNs     String?     @map("agent_ns")
+  startedAt   DateTime    @default(now()) @map("started_at")
+  completedAt DateTime?   @map("completed_at")
+  session     ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@map("chat_tool_calls")
+}
