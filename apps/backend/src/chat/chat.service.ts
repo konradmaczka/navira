@@ -28,7 +28,7 @@ import {
 import { createLangfuseHandlers } from './observability/langfuse.handler';
 import { runWithTripPlannerExcludes } from '../trip-planner/trip-planner-request.context';
 
-const DEFAULT_SESSION_TITLE = 'Nowa rozmowa';
+const DEFAULT_SESSION_TITLE = 'New chat';
 
 @Injectable()
 export class ChatService {

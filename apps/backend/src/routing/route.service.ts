@@ -48,7 +48,7 @@ export class RouteService {
         destinationIata: destination,
         path: [],
         stops: -1,
-        message: `Brak lotów z lotniska ${origin} w bazie danych.`,
+        message: `No flights from airport ${origin} in the database.`,
       };
     }
 
@@ -93,7 +93,7 @@ export class RouteService {
       destinationIata: destination,
       path: [],
       stops: -1,
-      message: `Nie znaleziono trasy z ${origin} do ${destination} z maks. ${maxStops} przesiadkami.`,
+      message: `No route found from ${origin} to ${destination} with at most ${maxStops} stops.`,
     };
   }
 

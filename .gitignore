@@ -17,3 +17,4 @@ data/bdl/*.log
 data/bdl/failed.txt
 data/bdl/urls.txt
 data/bdl/email-raw.txt
+scripts/__pycache__/

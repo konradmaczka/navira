@@ -10,7 +10,7 @@ export function OptionsPanel({ open, onToggle }: OptionsPanelProps) {
         type="button"
         className="options-panel__toggle"
         onClick={onToggle}
-        aria-label={open ? 'Ukryj opcje' : 'Pokaż opcje'}
+        aria-label={open ? 'Hide options' : 'Show options'}
       >
         {open ? '‹' : '›'}
       </button>

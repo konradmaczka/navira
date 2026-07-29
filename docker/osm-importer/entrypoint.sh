@@ -12,20 +12,20 @@ if [ -z "$DATABASE_URL" ]; then
 fi
 
 if [ ! -f "$PBF_FILE" ]; then
-  echo ">>> Plik $PBF_FILE nie istnieje. Pobieranie Małopolski..."
+  echo ">>> File $PBF_FILE not found. Downloading Malopolska..."
   wget --progress=dot:giga --continue -O "$PBF_FILE" "$PBF_URL"
-  echo ">>> Pobieranie zakończone."
+  echo ">>> Download finished."
 else
-  echo ">>> Znaleziono plik: $PBF_FILE"
+  echo ">>> Found file: $PBF_FILE"
 fi
 
-echo ">>> Czyszczenie poprzednich danych..."
+echo ">>> Clearing previous data..."
 psql "$DATABASE_URL" -c "DROP TABLE IF EXISTS offroad_roads_noded CASCADE;" || true
 psql "$DATABASE_URL" -c "DROP TABLE IF EXISTS offroad_roads_noded_vertices_pgr CASCADE;" || true
 psql "$DATABASE_URL" -c "DROP TABLE IF EXISTS offroad_roads_vertices_pgr CASCADE;" || true
 psql "$DATABASE_URL" -c "TRUNCATE offroad_roads;" || true
 
-echo ">>> Uruchamianie osm2pgsql (flex output)..."
+echo ">>> Running osm2pgsql (flex output)..."
 osm2pgsql \
   --database "$DATABASE_URL" \
   --slim \
@@ -37,7 +37,7 @@ osm2pgsql \
   --create \
   "$PBF_FILE"
 
-echo ">>> Normalizacja kolumny id + koszty..."
+echo ">>> Normalizing id column + costs..."
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "
   DO \$\$
   BEGIN
@@ -65,7 +65,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "
   SELECT pgr_nodeNetwork('offroad_roads', ${TOPOLOGY_TOLERANCE}, id := 'id', the_geom := 'geom', table_ending := 'noded');
 "
 
-echo ">>> Przypisywanie atrybutów i kosztów do odcinków noded..."
+echo ">>> Assigning attributes and costs to noded segments..."
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "
   ALTER TABLE offroad_roads_noded
     ADD COLUMN IF NOT EXISTS cost DOUBLE PRECISION,
@@ -90,14 +90,14 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "
   WHERE n.old_id = o.id;
 "
 
-echo ">>> Budowanie topologii routingu pgRouting..."
+echo ">>> Building pgRouting topology..."
 TOPOLOGY_RESULT=$(psql "$DATABASE_URL" -Atc "SELECT pgr_createTopology('offroad_roads_noded', ${TOPOLOGY_TOLERANCE}, 'geom', 'id', 'source', 'target', rows_where := 'true', clean := true);")
 if [ "$TOPOLOGY_RESULT" != "OK" ]; then
   echo "ERROR: pgr_createTopology failed: $TOPOLOGY_RESULT"
   exit 1
 fi
 
-echo ">>> Tworzenie indeksów po-importowych..."
+echo ">>> Creating post-import indexes..."
 psql "$DATABASE_URL" -c "
   CREATE INDEX IF NOT EXISTS offroad_roads_geom_idx ON offroad_roads USING GIST(geom);
   CREATE INDEX IF NOT EXISTS offroad_roads_noded_geom_idx ON offroad_roads_noded USING GIST(geom);
@@ -107,4 +107,4 @@ psql "$DATABASE_URL" -c "
     ON offroad_roads_noded_vertices_pgr USING GIST(the_geom);
 "
 
-echo ">>> Import zakończony pomyślnie!"
+echo ">>> Import finished successfully!"

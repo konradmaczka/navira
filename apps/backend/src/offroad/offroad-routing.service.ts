@@ -207,22 +207,22 @@ function classifySurface(
         'chipseal',
       ].includes(sf)
     ) {
-      return 'asfalt';
+      return 'asphalt';
     }
     if (['gravel', 'fine_gravel', 'compacted', 'pebblestone'].includes(sf)) {
-      return 'szuter';
+      return 'gravel';
     }
     if (['dirt', 'ground', 'earth', 'unpaved'].includes(sf)) {
-      return 'grunt';
+      return 'dirt';
     }
-    if (sf === 'sand') return 'piasek';
-    if (sf === 'grass' || sf === 'grass_paver') return 'trawa';
-    if (sf === 'mud') return 'błoto';
-    if (sf === 'rock') return 'skała';
+    if (sf === 'sand') return 'sand';
+    if (sf === 'grass' || sf === 'grass_paver') return 'grass';
+    if (sf === 'mud') return 'mud';
+    if (sf === 'rock') return 'rock';
   }
 
-  if (hw === 'track') return 'szuter';
-  if (hw === 'path' || hw === 'bridleway' || hw === 'footway') return 'ścieżka';
+  if (hw === 'track') return 'gravel';
+  if (hw === 'path' || hw === 'bridleway' || hw === 'footway') return 'path';
   if (
     hw &&
     [
@@ -234,8 +234,8 @@ function classifySurface(
       'service',
     ].includes(hw)
   ) {
-    return 'asfalt';
+    return 'asphalt';
   }
 
-  return 'inne';
+  return 'other';
 }

@@ -3,7 +3,7 @@ import type { GeoJsonFeatureCollection } from './offroad.types';
 
 @Injectable()
 export class OffroadGpxService {
-  toGpx(route: GeoJsonFeatureCollection, name = 'Trasa offroad'): string {
+  toGpx(route: GeoJsonFeatureCollection, name = 'Offroad route'): string {
     const points = this.extractPoints(route);
 
     const trkpts = points

@@ -26,16 +26,16 @@ function run(cmd, opts = {}) {
 console.log('=== Navira OSM Offroad Import ===\n');
 
 if (existsSync(PBF_PATH)) {
-  console.log(`Plik PBF znaleziony: ${PBF_PATH}`);
+  console.log(`PBF file found: ${PBF_PATH}`);
 } else {
-  console.log(`Plik PBF nie istnieje w ${PBF_PATH}`);
-  console.log('Zostanie pobrany automatycznie przez kontener Docker podczas importu.\n');
+  console.log(`PBF file missing at ${PBF_PATH}`);
+  console.log('It will be downloaded automatically by the Docker container during import.\n');
 }
 
-console.log('Budowanie obrazu osm-importer...');
+console.log('Building osm-importer image...');
 run('docker compose -f docker-compose.yml -f docker-compose.import.yml build osm-importer');
 
-console.log('\nUruchamianie importu Małopolski...\n');
+console.log('\nRunning Malopolska import...\n');
 run('docker compose -f docker-compose.yml -f docker-compose.import.yml run --rm osm-importer');
 
-console.log('\n=== Import zakończony! ===');
+console.log('\n=== Import finished! ===');
