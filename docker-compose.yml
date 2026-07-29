@@ -1,25 +1,25 @@
 services:
   postgres:
-    image: postgres:16-alpine
-    container_name: urloper-postgres
+    image: pgrouting/pgrouting:16-3.5-3.7
+    container_name: navira-postgres
     restart: unless-stopped
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: urloper
-      POSTGRES_PASSWORD: urloper
-      POSTGRES_DB: urloper
+      POSTGRES_USER: navira
+      POSTGRES_PASSWORD: navira
+      POSTGRES_DB: navira
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U urloper -d urloper"]
+      test: ["CMD-SHELL", "pg_isready -U navira -d navira"]
       interval: 5s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
-    container_name: urloper-redis
+    container_name: navira-redis
     restart: unless-stopped
     ports:
       - "6379:6379"
@@ -33,7 +33,7 @@ services:
 
   langfuse-postgres:
     image: postgres:17-alpine
-    container_name: urloper-langfuse-postgres
+    container_name: navira-langfuse-postgres
     restart: unless-stopped
     ports:
       - "5433:5432"
@@ -53,7 +53,7 @@ services:
 
   langfuse-redis:
     image: redis:7-alpine
-    container_name: urloper-langfuse-redis
+    container_name: navira-langfuse-redis
     restart: unless-stopped
     command: >
       --requirepass langfuse
@@ -68,7 +68,7 @@ services:
 
   langfuse-clickhouse:
     image: clickhouse/clickhouse-server:24.8
-    container_name: urloper-langfuse-clickhouse
+    container_name: navira-langfuse-clickhouse
     restart: unless-stopped
     user: "101:101"
     environment:
@@ -87,7 +87,7 @@ services:
 
   langfuse-minio:
     image: cgr.dev/chainguard/minio
-    container_name: urloper-langfuse-minio
+    container_name: navira-langfuse-minio
     restart: unless-stopped
     entrypoint: sh
     command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
@@ -108,7 +108,7 @@ services:
 
   langfuse-worker:
     image: langfuse/langfuse-worker:3
-    container_name: urloper-langfuse-worker
+    container_name: navira-langfuse-worker
     restart: unless-stopped
     depends_on:
       langfuse-postgres:
@@ -123,7 +123,7 @@ services:
       NEXTAUTH_URL: http://localhost:3001
       NEXTAUTH_SECRET: "oMjsSGPYcOfoyniKe/9cchu0q6hVtzkF1HNf+IZJ7wo="
       DATABASE_URL: postgresql://langfuse:langfuse@langfuse-postgres:5432/langfuse
-      SALT: urloper-langfuse-salt
+      SALT: navira-langfuse-salt
       ENCRYPTION_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
       TELEMETRY_ENABLED: "false"
       LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
@@ -153,7 +153,7 @@ services:
 
   langfuse-web:
     image: langfuse/langfuse:3
-    container_name: urloper-langfuse-web
+    container_name: navira-langfuse-web
     restart: unless-stopped
     depends_on:
       langfuse-postgres:
@@ -168,13 +168,13 @@ services:
       - "3001:3000"
     environment:
       <<: *langfuse-env
-      LANGFUSE_INIT_ORG_ID: urloper
-      LANGFUSE_INIT_ORG_NAME: urloper
-      LANGFUSE_INIT_PROJECT_ID: urloper
-      LANGFUSE_INIT_PROJECT_NAME: urloper
-      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-urloper-local
-      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-urloper-local
-      LANGFUSE_INIT_USER_EMAIL: langfuse@urloper.local
+      LANGFUSE_INIT_ORG_ID: navira
+      LANGFUSE_INIT_ORG_NAME: navira
+      LANGFUSE_INIT_PROJECT_ID: navira
+      LANGFUSE_INIT_PROJECT_NAME: navira
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-navira-local
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-navira-local
+      LANGFUSE_INIT_USER_EMAIL: langfuse@navira.local
       LANGFUSE_INIT_USER_NAME: admin
       LANGFUSE_INIT_USER_PASSWORD: langfuse
 
@@ -186,3 +186,4 @@ volumes:
   langfuse_clickhouse_data:
   langfuse_clickhouse_logs:
   langfuse_minio_data:
+

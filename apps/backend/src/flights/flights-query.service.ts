@@ -1,5 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import { FlightDirection, Prisma, PrismaService } from '@urloper/database';
+﻿import { Injectable } from '@nestjs/common';
+import { FlightDirection, Prisma, PrismaService } from '@navira/database';
 
 export type SearchFlightsQuery = {
   sourceAirport?: string | string[];

@@ -304,3 +304,84 @@ model ChatToolCall {
   @@index([sessionId])
   @@map("chat_tool_calls")
 }
+
+model OffroadRoad {
+  id           BigInt                                @id
+  highway      String?
+  surface      String?
+  tracktype    String?
+  access       String?
+  smoothness   String?
+  name         String?
+  cost         Float                                 @default(1)
+  reverseCost  Float                                 @default(1) @map("reverse_cost")
+  source       Int?
+  target       Int?
+  geom         Unsupported("geometry(LineString,4326)")?
+
+  @@ignore
+  @@map("offroad_roads")
+}
+
+model BdlInspectorate {
+  id      BigInt                                     @id
+  regCd   String                                     @map("reg_cd") @db.VarChar(2)
+  insCd   String                                     @map("ins_cd") @db.VarChar(2)
+  regName String?                                    @map("reg_name")
+  insName String                                     @map("ins_name")
+  adrFor  String?                                    @map("adr_for")
+  aYear   Int                                        @map("a_year")
+  geom    Unsupported("geometry(MultiPolygon,4326)")
+
+  @@unique([regCd, insCd, aYear])
+  @@ignore
+  @@map("bdl_inspectorates")
+}
+
+model BdlForestRange {
+  id             BigInt                                     @id
+  inspectorateId BigInt                                     @map("inspectorate_id")
+  name           String?
+  adrFor         String?                                    @map("adr_for")
+  aYear          Int                                        @map("a_year")
+  geom           Unsupported("geometry(MultiPolygon,4326)")
+
+  @@index([inspectorateId])
+  @@ignore
+  @@map("bdl_forest_ranges")
+}
+
+model BdlCompartment {
+  id             BigInt                                     @id
+  inspectorateId BigInt                                     @map("inspectorate_id")
+  adrFor         String?                                    @map("adr_for")
+  aYear          Int                                        @map("a_year")
+  geom           Unsupported("geometry(MultiPolygon,4326)")
+
+  @@index([inspectorateId])
+  @@ignore
+  @@map("bdl_compartments")
+}
+
+model BdlSubarea {
+  id             BigInt                                     @id
+  inspectorateId BigInt                                     @map("inspectorate_id")
+  adrFor         String?                                    @map("adr_for")
+  areaType       String?                                    @map("area_type")
+  siteType       String?                                    @map("site_type")
+  silviculture   String?
+  forestFunc     String?                                    @map("forest_func")
+  standStruct    String?                                    @map("stand_struct")
+  rotationAge    Int?                                       @map("rotation_age")
+  areaHa         Float?                                     @map("area_ha")
+  protCategory   String?                                    @map("prot_category")
+  speciesCd      String?                                    @map("species_cd")
+  partCd         String?                                    @map("part_cd")
+  speciesAge     Int?                                       @map("species_age")
+  aYear          Int                                        @map("a_year")
+  geom           Unsupported("geometry(MultiPolygon,4326)")
+
+  @@index([inspectorateId])
+  @@ignore
+  @@map("bdl_subareas")
+}

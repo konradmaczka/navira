@@ -1,22 +1,23 @@
 {
-  "name": "urloper",
+  "name": "navira",
   "private": true,
   "packageManager": "pnpm@10.4.1",
   "scripts": {
-    "dev:backend": "pnpm --filter @urloper/backend start:dev",
-    "dev:workers": "pnpm --filter @urloper/workers start:dev",
-    "dev:frontend": "pnpm --filter @urloper/frontend dev",
-    "build:database": "pnpm --filter @urloper/database build",
-    "build:backend": "pnpm --filter @urloper/backend build",
-    "build:workers": "pnpm --filter @urloper/workers build",
-    "build:frontend": "pnpm --filter @urloper/frontend build",
+    "dev:backend": "pnpm --filter @navira/backend start:dev",
+    "dev:workers": "pnpm --filter @navira/workers start:dev",
+    "dev:frontend": "pnpm --filter @navira/frontend dev",
+    "build:database": "pnpm --filter @navira/database build",
+    "build:backend": "pnpm --filter @navira/backend build",
+    "build:workers": "pnpm --filter @navira/workers build",
+    "build:frontend": "pnpm --filter @navira/frontend build",
     "build": "pnpm run prisma:generate && pnpm run build:database && pnpm run build:backend && pnpm run build:workers && pnpm run build:frontend",
     "lint": "pnpm -r lint",
     "lint:fix": "pnpm -r lint:fix",
-    "prisma:generate": "pnpm --filter @urloper/database prisma:generate",
-    "prisma:migrate": "pnpm --filter @urloper/database prisma:migrate",
-    "prisma:studio": "pnpm --filter @urloper/database prisma:studio",
-    "prisma:seed": "pnpm --filter @urloper/database prisma:seed"
+    "prisma:generate": "pnpm --filter @navira/database prisma:generate",
+    "prisma:migrate": "pnpm --filter @navira/database prisma:migrate",
+    "prisma:studio": "pnpm --filter @navira/database prisma:studio",
+    "prisma:seed": "pnpm --filter @navira/database prisma:seed",
+    "osm:import": "node scripts/import-osm.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

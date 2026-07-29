@@ -61,6 +61,205 @@ body {
   min-height: 0;
 }
 
+/* ── Navigation sidebar ── */
+
+.app-nav {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 44px;
+  background: #f0f0f0;
+  border-right: 1px solid #e0e0e0;
+  padding: 0.5rem 0;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.app-nav__btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.app-nav__btn:hover {
+  background: #e0e0e0;
+}
+
+.app-nav__btn--active {
+  background: #1a73e8;
+  color: #fff;
+}
+
+.app-nav__btn--active:hover {
+  background: #1558b0;
+}
+
+/* ── Offroad page layout ── */
+
+.offroad-page {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.offroad-page__map {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.offroad-page__chat {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 380px;
+  border-left: 1px solid #e0e0e0;
+  background: #fafafa;
+}
+
+.offroad-page__no-data {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  z-index: 1000;
+  white-space: nowrap;
+}
+
+.offroad-page__route-bar {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+}
+
+.offroad-page__route-info {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #222;
+}
+
+.offroad-page__gpx-btn {
+  padding: 0.35rem 0.75rem;
+  border: none;
+  border-radius: 4px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.offroad-page__gpx-btn:hover {
+  background: #1558b0;
+}
+
+.offroad-page__gpx-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.offroad-page__clear-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  background: #fff;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.offroad-page__clear-btn:hover {
+  background: #f5f5f5;
+  color: #c62828;
+}
+
+/* ── Offroad map ── */
+
+.offroad-map {
+  width: 100%;
+  height: 100%;
+}
+
+.offroad-map__context-menu {
+  position: fixed;
+  z-index: 9999;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  min-width: 160px;
+}
+
+.offroad-map__context-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.offroad-map__context-menu button:hover {
+  background: #f5f5f5;
+}
+
+.offroad-map__waypoint {
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.offroad-map__waypoint--start {
+  background: #16a34a;
+  color: #fff;
+}
+
+.offroad-map__waypoint--end {
+  background: #c62828;
+  color: #fff;
+}
+
+.offroad-map__tooltip {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  padding: 0.35rem 0.5rem;
+}
+
 .options-panel {
   display: flex;
   flex-shrink: 0;
@@ -536,6 +735,7 @@ body {
 .chat-panel__confirm-overlay {
   position: absolute;
   inset: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;

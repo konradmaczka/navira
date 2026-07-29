@@ -1,5 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import { Prisma, PrismaService } from '@urloper/database';
+﻿import { Injectable } from '@nestjs/common';
+import { Prisma, PrismaService } from '@navira/database';
 
 export type SearchToursQuery = {
   provider?: string | string[];
