@@ -1,0 +1,15 @@
+services:
+  osm-importer:
+    build:
+      context: docker/osm-importer
+    container_name: navira-osm-importer
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./data/osm:/data
+    environment:
+      DATABASE_URL: postgresql://navira:navira@postgres:5432/navira
+    networks:
+      - default
+    restart: "no"

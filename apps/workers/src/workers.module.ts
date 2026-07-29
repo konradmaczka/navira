@@ -1,6 +1,6 @@
-import { Module } from '@nestjs/common';
+﻿import { Module } from '@nestjs/common';
 import { ScheduleModule } from '@nestjs/schedule';
-import { PrismaModule } from '@urloper/database';
+import { PrismaModule } from '@navira/database';
 import { FlightsScraperService } from './flights/flights-scraper.service';
 import { FlightsScraperScheduler } from './schedulers/flights-scraper.scheduler';
 import { ToursScraperService } from './tours/tours-scraper.service';

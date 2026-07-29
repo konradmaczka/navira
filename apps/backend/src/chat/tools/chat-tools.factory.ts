@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+﻿import { Injectable } from '@nestjs/common';
 import { tool } from '@langchain/core/tools';
 import type { StructuredToolInterface } from '@langchain/core/tools';
 import { z } from 'zod';
@@ -46,7 +46,7 @@ export class ChatToolsFactory {
         {
           name: 'search_airports',
           description:
-            'Search airports in the Urloper database by name, IATA code, municipality, or ident. Use for locating airports and getting coordinates.',
+            'Search airports in the Navira database by name, IATA code, municipality, or ident. Use for locating airports and getting coordinates.',
           schema: z.object({
             query: z
               .string()

@@ -28,7 +28,7 @@ const TOOL_LABELS: Record<string, string> = {
   transfer_to_general_agent: 'Szukam informacji…',
 };
 
-const ACTIVE_SESSION_STORAGE_KEY = 'urloper:activeChatSessionId';
+const ACTIVE_SESSION_STORAGE_KEY = 'Navira:activeChatSessionId';
 
 function withRequestLocale(context: TripContext | null): TripContext | undefined {
   if (!context && typeof navigator === 'undefined') {

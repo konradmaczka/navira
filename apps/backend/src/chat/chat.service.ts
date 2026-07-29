@@ -1,7 +1,7 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+﻿import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import type { Response } from 'express';
 import { AIMessage, HumanMessage } from '@langchain/core/messages';
-import { Prisma, PrismaService } from '@urloper/database';
+import { Prisma, PrismaService } from '@navira/database';
 import type {
   ChatMessageDto,
   ChatSessionDto,
@@ -42,7 +42,10 @@ export class ChatService {
 
   async findAllSessions(): Promise<ChatSessionDto[]> {
     const sessions = await this.prisma.chatSession.findMany({
-      where: { deletedAt: null },
+      where: {
+        deletedAt: null,
+        NOT: { context: { path: ['kind'], equals: 'offroad' } },
+      },
       orderBy: { updatedAt: 'desc' },
       select: {
         id: true,

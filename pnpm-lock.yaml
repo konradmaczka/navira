@@ -31,6 +31,9 @@ importers:
       '@langfuse/tracing':
         specifier: ^5.9.1
         version: 5.9.1(@opentelemetry/api@1.9.1)
+      '@navira/database':
+        specifier: workspace:*
+        version: link:../../packages/database
       '@nestjs/common':
         specifier: ^11.0.1
         version: 11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -43,12 +46,12 @@ importers:
       '@opentelemetry/sdk-trace-node':
         specifier: ^2.0.0
         version: 2.9.0(@opentelemetry/api@1.9.1)
-      '@urloper/database':
-        specifier: workspace:*
-        version: link:../../packages/database
       csv-parse:
         specifier: ^7.0.1
         version: 7.0.1
+      dotenv:
+        specifier: ^16.4.7
+        version: 16.6.1
       ioredis:
         specifier: ^5.11.1
         version: 5.11.1
@@ -192,6 +195,9 @@ importers:
 
   apps/workers:
     dependencies:
+      '@navira/database':
+        specifier: workspace:*
+        version: link:../../packages/database
       '@nestjs/common':
         specifier: ^11.0.1
         version: 11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -201,9 +207,6 @@ importers:
       '@nestjs/schedule':
         specifier: ^6.1.3
         version: 6.1.3(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.28)
-      '@urloper/database':
-        specifier: workspace:*
-        version: link:../../packages/database
       dotenv:
         specifier: ^16.4.7
         version: 16.6.1

@@ -1,4 +1,4 @@
-import { Injectable, OnModuleInit } from '@nestjs/common';
+﻿import { Injectable, OnModuleInit } from '@nestjs/common';
 import { createReactAgent } from '@langchain/langgraph/prebuilt';
 import { createSupervisor } from '@langchain/langgraph-supervisor';
 import {
@@ -47,7 +47,7 @@ export class AgentGraph implements OnModuleInit {
       tools: this.chatToolsFactory.createFlightsTools(),
       name: 'flights_agent',
       description:
-        'Queries the Urloper flight database for schedules, departures, arrivals, delays, and prices (scraped Ryanair data). Use for any flight listing or price question.',
+        'Queries the Navira flight database for schedules, departures, arrivals, delays, and prices (scraped Ryanair data). Use for any flight listing or price question.',
       prompt: getFlightsAgentPrompt(),
     });
 
@@ -64,7 +64,7 @@ export class AgentGraph implements OnModuleInit {
       tools: this.chatToolsFactory.createToursTools(),
       name: 'tours_agent',
       description:
-        'Queries the Urloper tours database for package holiday offers (wycieczki) from Rainbow, Itaka, and TUI.',
+        'Queries the Navira tours database for package holiday offers (wycieczki) from Rainbow, Itaka, and TUI.',
       prompt: getToursAgentPrompt(),
     });
 
@@ -92,7 +92,7 @@ export class AgentGraph implements OnModuleInit {
         tools: generalTools,
         name: 'general_agent',
         description:
-          'Searches the web for travel facts outside the Urloper database.',
+          'Searches the web for travel facts outside the Navira database.',
         prompt: getGeneralAgentPrompt(),
       });
 

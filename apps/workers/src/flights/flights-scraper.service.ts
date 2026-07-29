@@ -1,5 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
-import { FlightDirection, Prisma, PrismaService } from '@urloper/database';
+﻿import { Injectable, Logger } from '@nestjs/common';
+import { FlightDirection, Prisma, PrismaService } from '@navira/database';
 import type { ScrapeResult, ScrapedFlight } from './flight-scraper.types';
 import {
   fetchRyanairActiveAirports,

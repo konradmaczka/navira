@@ -1,5 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
-import { Prisma, PrismaService } from '@urloper/database';
+﻿import { Injectable, Logger } from '@nestjs/common';
+import { Prisma, PrismaService } from '@navira/database';
 import { scrapeDustride } from './dustride.scraper';
 import type { ScrapeResult, ScrapedTour } from './tour-scraper.types';
 import { scrapeItaka } from './itaka.scraper';
