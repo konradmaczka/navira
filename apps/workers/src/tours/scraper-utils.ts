@@ -25,7 +25,9 @@ export async function fetchText(url: string): Promise<string> {
   return response.text();
 }
 
-export function parsePolishPrice(value: string | number | null | undefined): number | null {
+export function parsePolishPrice(
+  value: string | number | null | undefined,
+): number | null {
   if (value == null) {
     return null;
   }

@@ -7,6 +7,7 @@ import {
   getGeneralAgentPrompt,
   getPlannerAgentPrompt,
   getRoutingAgentPrompt,
+  getToursAgentPrompt,
   getSupervisorPrompt,
 } from './agents/agent-prompts';
 import { GeminiProvider } from '../llm/gemini.provider';
@@ -58,6 +59,15 @@ export class AgentGraph implements OnModuleInit {
       prompt: getRoutingAgentPrompt(),
     });
 
+    const toursAgent = createReactAgent({
+      llm: model,
+      tools: this.chatToolsFactory.createToursTools(),
+      name: 'tours_agent',
+      description:
+        'Queries the Urloper tours database for package holiday offers (wycieczki) from Rainbow, Itaka, and TUI.',
+      prompt: getToursAgentPrompt(),
+    });
+
     const plannerAgent = createReactAgent({
       llm: model,
       tools: this.chatToolsFactory.createPlannerTools(),
@@ -67,7 +77,13 @@ export class AgentGraph implements OnModuleInit {
       prompt: getPlannerAgentPrompt(),
     });
 
-    const agents = [airportsAgent, flightsAgent, routingAgent, plannerAgent];
+    const agents = [
+      airportsAgent,
+      flightsAgent,
+      routingAgent,
+      toursAgent,
+      plannerAgent,
+    ];
     const generalTools = this.chatToolsFactory.createGeneralTools();
 
     if (generalTools.length > 0) {

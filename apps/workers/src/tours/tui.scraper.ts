@@ -14,11 +14,23 @@ const BASE_URL = 'https://www.tui.pl';
 const MAX_PAGES = 5;
 
 export const TUI_LISTINGS = [
-  { scope: 'turcja-last-minute', path: '/wypoczynek/turcja/oferty-last-minute' },
-  { scope: 'turcja-samolotem', path: '/wypoczynek/turcja/oferty-wakacje-samolotem' },
-  { scope: 'grecja-last-minute', path: '/wypoczynek/grecja/oferty-last-minute' },
+  {
+    scope: 'turcja-last-minute',
+    path: '/wypoczynek/turcja/oferty-last-minute',
+  },
+  {
+    scope: 'turcja-samolotem',
+    path: '/wypoczynek/turcja/oferty-wakacje-samolotem',
+  },
+  {
+    scope: 'grecja-last-minute',
+    path: '/wypoczynek/grecja/oferty-last-minute',
+  },
   { scope: 'egipt-last-minute', path: '/wypoczynek/egipt/oferty-last-minute' },
-  { scope: 'hiszpania-last-minute', path: '/wypoczynek/hiszpania/oferty-last-minute' },
+  {
+    scope: 'hiszpania-last-minute',
+    path: '/wypoczynek/hiszpania/oferty-last-minute',
+  },
   { scope: 'last-minute', path: '/last-minute' },
 ];
 
@@ -52,8 +64,7 @@ type TuiOffersBlock = {
 
 function getOffersBlocks(payload: Record<string, unknown>): TuiOffersBlock[] {
   const pageProps = payload.props as
-    | { pageProps?: Record<string, unknown> }
-    | undefined;
+    { pageProps?: Record<string, unknown> } | undefined;
   const initialOffersData = pageProps?.pageProps?.initialOffersData;
 
   if (Array.isArray(initialOffersData)) {
@@ -72,14 +83,13 @@ function getOffersBlocks(payload: Record<string, unknown>): TuiOffersBlock[] {
 function mapOffer(offer: TuiOffer): ScrapedTour {
   const breadcrumbs = Array.isArray(offer.breadcrumbs)
     ? offer.breadcrumbs.map((item) => item.label).filter(Boolean)
-    : offer.breadcrumbs?.split('/').map((item) => item.trim()) ?? [];
+    : (offer.breadcrumbs?.split('/').map((item) => item.trim()) ?? []);
 
   const pricePerPerson =
     parsePolishPrice(offer.discountPerPersonPrice) ??
     parsePolishPrice(offer.originalPerPersonPrice) ??
     (typeof offer.price === 'number' ? offer.price : null);
-  const price =
-    parsePolishPrice(offer.discountFullPrice) ?? pricePerPerson;
+  const price = parsePolishPrice(offer.discountFullPrice) ?? pricePerPerson;
   const offerPath = offer.offerUrl ?? offer.url ?? '/';
 
   return {
