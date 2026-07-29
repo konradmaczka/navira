@@ -1,8 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Prisma, PrismaService } from '@urloper/database';
+import { scrapeDustride } from './dustride.scraper';
 import type { ScrapeResult, ScrapedTour } from './tour-scraper.types';
 import { scrapeItaka } from './itaka.scraper';
 import { scrapeRainbow } from './rainbow.scraper';
+import { scrapeSolisci } from './solisci.scraper';
 import { scrapeTui } from './tui.scraper';
 
 type PersistToursOptions = {
@@ -15,6 +17,8 @@ type PersistToursOptions = {
 const RAINBOW_PROVIDER = 'rainbow';
 const ITAKA_PROVIDER = 'itaka';
 const TUI_PROVIDER = 'tui';
+const DUSTRIDE_PROVIDER = 'dustride';
+const SOLISCI_PROVIDER = 'solisci';
 const FRESH_SCRAPE_HOURS = 24;
 
 @Injectable()
@@ -23,16 +27,24 @@ export class ToursScraperService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  async scrapeRainbow() {
+  async scrapeRainbow(): Promise<void> {
     await this.scrapeProvider(RAINBOW_PROVIDER, scrapeRainbow);
   }
 
-  async scrapeItaka() {
+  async scrapeItaka(): Promise<void> {
     await this.scrapeProvider(ITAKA_PROVIDER, scrapeItaka);
   }
 
-  async scrapeTui() {
+  async scrapeTui(): Promise<void> {
     await this.scrapeProvider(TUI_PROVIDER, scrapeTui);
+  }
+
+  async scrapeDustride(): Promise<void> {
+    await this.scrapeProvider(DUSTRIDE_PROVIDER, scrapeDustride);
+  }
+
+  async scrapeSolisci(): Promise<void> {
+    await this.scrapeProvider(SOLISCI_PROVIDER, scrapeSolisci);
   }
 
   private async scrapeProvider(

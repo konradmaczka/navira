@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { FlightsScraperService } from '../flights/flights-scraper.service';
+import { flightsScraperEnabled } from '../scraper-env';
 
 @Injectable()
 export class FlightsScraperScheduler implements OnModuleInit {
@@ -11,11 +12,22 @@ export class FlightsScraperScheduler implements OnModuleInit {
   constructor(private readonly flightsScraperService: FlightsScraperService) {}
 
   onModuleInit() {
+    if (!flightsScraperEnabled) {
+      this.logger.log(
+        'Flights scraper disabled (SCRAPER_FLIGHTS_ENABLED=false)',
+      );
+      return;
+    }
+
     void this.runScrape('startup');
   }
 
   @Cron(CronExpression.EVERY_HOUR)
   async scrapeHourly() {
+    if (!flightsScraperEnabled) {
+      return;
+    }
+
     await this.runScrape('cron');
   }
 

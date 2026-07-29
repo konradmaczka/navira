@@ -43,7 +43,8 @@ function getRatesList(data: Record<string, unknown>): ItakaRate[] {
   }
 
   const rates = main.rates as { list?: ItakaRate[] } | undefined;
-  const multiRoomRates = main.multiRoomRates as { list?: ItakaRate[] } | undefined;
+  const multiRoomRates = main.multiRoomRates as
+    { list?: ItakaRate[] } | undefined;
 
   return rates?.list ?? multiRoomRates?.list ?? [];
 }
@@ -74,7 +75,11 @@ function mapRate(rate: ItakaRate, destination: string): ScrapedTour {
       title?: string;
       hotelRating?: number;
       photos?: { gallery?: string[] };
-      geographicalIdentifiers?: Array<{ id?: string; title?: string; type?: string }>;
+      geographicalIdentifiers?: Array<{
+        id?: string;
+        title?: string;
+        type?: string;
+      }>;
     };
   }>(rate, 'hotel');
 

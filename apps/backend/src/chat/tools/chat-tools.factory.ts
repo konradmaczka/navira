@@ -6,6 +6,7 @@ import { AirportsService } from '../../airports/airports.service';
 import { FlightsQueryService } from '../../flights/flights-query.service';
 import { RouteService } from '../../routing/route.service';
 import { TripPlannerService } from '../../trip-planner/trip-planner.service';
+import { ToursQueryService } from '../../tours/tours-query.service';
 import { DESTINATION_REGIONS } from '../../trip-planner/destination-regions';
 import { getTripPlannerRequestExcludes } from '../../trip-planner/trip-planner-request.context';
 
@@ -16,6 +17,7 @@ export class ChatToolsFactory {
     private readonly flightsQueryService: FlightsQueryService,
     private readonly routeService: RouteService,
     private readonly tripPlannerService: TripPlannerService,
+    private readonly toursQueryService: ToursQueryService,
   ) {}
 
   createTools(): StructuredToolInterface[] {
@@ -163,6 +165,84 @@ export class ChatToolsFactory {
               .number()
               .optional()
               .describe('Maximum number of stops, default 3'),
+          }),
+        },
+      ),
+    ];
+  }
+
+  createToursTools(): StructuredToolInterface[] {
+    return [
+      tool(
+        async ({
+          provider,
+          destinationCountry,
+          destinationRegion,
+          departureAirport,
+          departureDateFrom,
+          departureDateTo,
+          priceMin,
+          priceMax,
+          mealType,
+          limit,
+        }) => {
+          const tours = await this.toursQueryService.search({
+            provider,
+            destinationCountry,
+            destinationRegion,
+            departureAirport,
+            departureDateFrom,
+            departureDateTo,
+            priceMin,
+            priceMax,
+            mealType,
+            limit: limit ?? 50,
+          });
+
+          return JSON.stringify(tours);
+        },
+        {
+          name: 'search_tours',
+          description:
+            'Search scraped tour offers from Rainbow, Itaka, TUI, Dustride, and Solisci. Returns title, destination, dates, price per person, meal type, hotel rating, and offer URL.',
+          schema: z.object({
+            provider: z
+              .array(z.enum(['rainbow', 'itaka', 'tui', 'dustride', 'solisci']))
+              .optional()
+              .describe('Tour operators to include'),
+            destinationCountry: z
+              .string()
+              .optional()
+              .describe('Destination country, e.g. Turcja, turcja, Egipt'),
+            destinationRegion: z
+              .string()
+              .optional()
+              .describe('Destination region, e.g. Antalya, Side'),
+            departureAirport: z
+              .string()
+              .optional()
+              .describe('Departure airport or city, e.g. Kraków, KRK'),
+            departureDateFrom: z
+              .string()
+              .optional()
+              .describe('Earliest departure date, YYYY-MM-DD or DD.MM.YYYY'),
+            departureDateTo: z
+              .string()
+              .optional()
+              .describe('Latest departure date, YYYY-MM-DD or DD.MM.YYYY'),
+            priceMin: z
+              .number()
+              .optional()
+              .describe('Minimum price per person'),
+            priceMax: z
+              .number()
+              .optional()
+              .describe('Maximum price per person'),
+            mealType: z
+              .string()
+              .optional()
+              .describe('Board type, e.g. all inclusive, śniadania'),
+            limit: z.number().optional().describe('Max results, default 50'),
           }),
         },
       ),
