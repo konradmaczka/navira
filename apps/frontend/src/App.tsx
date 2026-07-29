@@ -40,8 +40,8 @@ function App() {
             type="button"
             className={`app-nav__btn${activeView === 'flights' ? ' app-nav__btn--active' : ''}`}
             onClick={() => setActiveView('flights')}
-            title="Loty"
-            aria-label="Widok lotów"
+            title="Flights"
+            aria-label="Flights view"
           >
             ✈
           </button>
@@ -49,8 +49,8 @@ function App() {
             type="button"
             className={`app-nav__btn${activeView === 'offroad' ? ' app-nav__btn--active' : ''}`}
             onClick={() => setActiveView('offroad')}
-            title="Planer offroad"
-            aria-label="Planer tras offroad"
+            title="Offroad planner"
+            aria-label="Offroad route planner"
           >
             🗺
           </button>

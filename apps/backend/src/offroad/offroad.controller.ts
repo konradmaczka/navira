@@ -70,7 +70,7 @@ export class OffroadController {
     @Body() body: { route: GeoJsonFeatureCollection; name?: string },
     @Res() res: Response,
   ) {
-    const gpx = this.gpxService.toGpx(body.route, body.name ?? 'Trasa offroad');
+    const gpx = this.gpxService.toGpx(body.route, body.name ?? 'Offroad route');
     const filename = `offroad-${Date.now()}.gpx`;
 
     res.setHeader('Content-Type', 'application/gpx+xml');

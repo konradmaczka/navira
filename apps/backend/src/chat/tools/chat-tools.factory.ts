@@ -213,7 +213,7 @@ export class ChatToolsFactory {
             destinationCountry: z
               .string()
               .optional()
-              .describe('Destination country, e.g. Turcja, turcja, Egipt'),
+              .describe('Destination country, e.g. Turkey, Egypt'),
             destinationRegion: z
               .string()
               .optional()
@@ -221,7 +221,7 @@ export class ChatToolsFactory {
             departureAirport: z
               .string()
               .optional()
-              .describe('Departure airport or city, e.g. Kraków, KRK'),
+              .describe('Departure airport or city, e.g. Krakow, KRK'),
             departureDateFrom: z
               .string()
               .optional()
@@ -241,7 +241,7 @@ export class ChatToolsFactory {
             mealType: z
               .string()
               .optional()
-              .describe('Board type, e.g. all inclusive, śniadania'),
+              .describe('Board type, e.g. all inclusive, breakfast'),
             limit: z.number().optional().describe('Max results, default 50'),
           }),
         },

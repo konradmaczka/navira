@@ -6,9 +6,9 @@ import { useOffroadChat } from '../hooks/useOffroadChat';
 import { OffroadMapView } from '../components/OffRoadMapView';
 
 const TOOL_LABELS: Record<string, string> = {
-  geocode_location: 'Szukam lokalizacji…',
-  plan_offroad_route: 'Wyznaczam trasę…',
-  export_route_gpx: 'Generuję GPX…',
+  geocode_location: 'Looking up location…',
+  plan_offroad_route: 'Planning route…',
+  export_route_gpx: 'Generating GPX…',
 };
 
 export function OffRoadPage() {
@@ -57,7 +57,7 @@ export function OffRoadPage() {
     setGpxDownloading(true);
 
     try {
-      await downloadGpx(activeRoute.route as GeoJsonFeatureCollection, 'Trasa offroad');
+      await downloadGpx(activeRoute.route as GeoJsonFeatureCollection, 'Offroad route');
     } catch {
       /* ignore */
     } finally {
@@ -79,7 +79,7 @@ export function OffRoadPage() {
 
         {hasData === false && (
           <div className="offroad-page__no-data">
-            Brak danych — uruchom import: <code>pnpm osm:import</code>
+            No routing data — run import: <code>pnpm osm:import</code>
           </div>
         )}
 
@@ -94,13 +94,13 @@ export function OffRoadPage() {
               onClick={() => void handleGpxDownload()}
               disabled={gpxDownloading}
             >
-              {gpxDownloading ? 'Pobieranie…' : 'Pobierz GPX'}
+              {gpxDownloading ? 'Downloading…' : 'Download GPX'}
             </button>
             <button
               type="button"
               className="offroad-page__clear-btn"
               onClick={clearRoute}
-              aria-label="Usuń trasę z mapy"
+              aria-label="Clear route from map"
             >
               ×
             </button>
@@ -112,7 +112,7 @@ export function OffRoadPage() {
         <div className="chat-panel__threads">
           <div className="chat-panel__threads-list">
             {isLoadingSessions ? (
-              <span className="chat-panel__threads-empty">Ładowanie…</span>
+              <span className="chat-panel__threads-empty">Loading…</span>
             ) : (
               sessions.map((session) => (
                 <div
@@ -133,7 +133,7 @@ export function OffRoadPage() {
                     className="chat-panel__thread-delete"
                     onClick={() => setSessionToDelete(session.id)}
                     disabled={isStreaming}
-                    aria-label={`Usuń wątek ${session.title}`}
+                    aria-label={`Delete thread ${session.title}`}
                   >
                     ×
                   </button>
@@ -146,7 +146,7 @@ export function OffRoadPage() {
             className="chat-panel__thread-new"
             onClick={() => void createSession()}
             disabled={isStreaming}
-            aria-label="Nowy wątek"
+            aria-label="New thread"
           >
             +
           </button>
@@ -154,11 +154,11 @@ export function OffRoadPage() {
 
         <div className="chat-panel__messages">
           {isLoadingMessages ? (
-            <p className="chat-panel__placeholder">Ładowanie wiadomości…</p>
+            <p className="chat-panel__placeholder">Loading messages…</p>
           ) : messages.length === 0 ? (
             <p className="chat-panel__placeholder">
-              Napisz gdzie chcesz jechać, np.:<br />
-              <em>"Zaplanuj trasę offroad z Krakowa do Giblraltaru"</em>
+              Tell me where you want to go, e.g.:<br />
+              <em>&quot;Plan an offroad route from Krakow to Gibraltar&quot;</em>
             </p>
           ) : (
             <div className="chat-panel__messages-list">
@@ -187,7 +187,7 @@ export function OffRoadPage() {
                             </ReactMarkdown>
                           )}
                           {entry.streaming && !entry.activeTool && !entry.content && (
-                            <span className="chat-panel__thinking">Myślę…</span>
+                            <span className="chat-panel__thinking">Thinking…</span>
                           )}
                           {entry.streaming && entry.content && (
                             <span className="chat-panel__cursor">▍</span>
@@ -199,7 +199,7 @@ export function OffRoadPage() {
                               onClick={() => void retryLastMessage()}
                               disabled={isStreaming}
                             >
-                              Ponów
+                              Retry
                             </button>
                           )}
                         </div>
@@ -223,7 +223,7 @@ export function OffRoadPage() {
             type="text"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Opisz trasę lub zapytaj o offroad…"
+            placeholder="Describe a route or ask about offroad…"
             disabled={!activeSessionId || isStreaming}
           />
           <button
@@ -232,20 +232,20 @@ export function OffRoadPage() {
             onClick={isStreaming ? stopStreaming : undefined}
             disabled={!activeSessionId}
           >
-            {isStreaming ? 'Stop' : 'Wyślij'}
+            {isStreaming ? 'Stop' : 'Send'}
           </button>
         </form>
 
         {sessionToDelete && (
           <div className="chat-panel__confirm-overlay">
             <div className="chat-panel__confirm">
-              <p className="chat-panel__confirm-text">Czy chcesz usunąć konwersację?</p>
+              <p className="chat-panel__confirm-text">Delete this conversation?</p>
               <div className="chat-panel__confirm-actions">
                 <button type="button" className="chat-panel__confirm-cancel" onClick={() => setSessionToDelete(null)}>
-                  Nie
+                  No
                 </button>
                 <button type="button" className="chat-panel__confirm-delete" onClick={handleConfirmDelete}>
-                  Tak
+                  Yes
                 </button>
               </div>
             </div>

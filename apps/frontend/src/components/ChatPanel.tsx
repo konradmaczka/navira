@@ -140,14 +140,14 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
         onMouseDown={handleResizeStart}
         role="separator"
         aria-orientation="vertical"
-        aria-label="Zmień szerokość panelu chatu"
+        aria-label="Resize chat panel"
       />
       {isOpen && (
         <div className="chat-panel__content">
           <div className="chat-panel__threads">
             <div className="chat-panel__threads-list">
               {isLoadingSessions ? (
-                <span className="chat-panel__threads-empty">Ładowanie…</span>
+                <span className="chat-panel__threads-empty">Loading…</span>
               ) : (
                 sessions.map((session) => (
                   <div
@@ -172,7 +172,7 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
                       className="chat-panel__thread-delete"
                       onClick={() => setSessionToDelete(session.id)}
                       disabled={isStreaming}
-                      aria-label={`Usuń wątek ${session.title}`}
+                      aria-label={`Delete thread ${session.title}`}
                     >
                       ×
                     </button>
@@ -185,7 +185,7 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
               className="chat-panel__thread-new"
               onClick={() => void createSession()}
               disabled={isStreaming}
-              aria-label="Nowy wątek"
+              aria-label="New thread"
             >
               +
             </button>
@@ -193,9 +193,9 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
 
           <div className="chat-panel__messages">
             {isLoadingMessages ? (
-              <p className="chat-panel__placeholder">Ładowanie wiadomości…</p>
+              <p className="chat-panel__placeholder">Loading messages…</p>
             ) : messages.length === 0 ? (
-              <p className="chat-panel__placeholder">Napisz pierwszą wiadomość</p>
+              <p className="chat-panel__placeholder">Send your first message</p>
             ) : (
               <div className="chat-panel__messages-list">
                 {messages.map((entry, index) => {
@@ -284,7 +284,7 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
                             </ReactMarkdown>
                           )}
                           {entry.streaming && !entry.activeTool && !entry.content && (
-                            <span className="chat-panel__thinking">Myślę…</span>
+                            <span className="chat-panel__thinking">Thinking…</span>
                           )}
                           {entry.streaming && entry.content && (
                             <span className="chat-panel__cursor">▍</span>
@@ -296,7 +296,7 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
                               onClick={() => void retryLastMessage()}
                               disabled={isStreaming}
                             >
-                              Ponów
+                              Retry
                             </button>
                           )}
                         </div>
@@ -320,7 +320,7 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
               type="text"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Napisz wiadomość..."
+              placeholder="Write a message..."
               disabled={!activeSessionId || isStreaming}
             />
             <button
@@ -329,7 +329,7 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
               onClick={isStreaming ? stopStreaming : undefined}
               disabled={!activeSessionId}
             >
-              {isStreaming ? 'Stop' : 'Wyślij'}
+              {isStreaming ? 'Stop' : 'Send'}
             </button>
           </form>
 
@@ -337,7 +337,7 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
             <div className="chat-panel__confirm-overlay">
               <div className="chat-panel__confirm">
                 <p className="chat-panel__confirm-text">
-                  Czy chcesz usunąć konwersację?
+                  Delete this conversation?
                 </p>
                 <div className="chat-panel__confirm-actions">
                   <button
@@ -345,14 +345,14 @@ export function ChatPanel({ tripContext, onAirportFocus }: ChatPanelProps) {
                     className="chat-panel__confirm-cancel"
                     onClick={() => setSessionToDelete(null)}
                   >
-                    Nie
+                    No
                   </button>
                   <button
                     type="button"
                     className="chat-panel__confirm-delete"
                     onClick={handleConfirmDelete}
                   >
-                    Tak
+                    Yes
                   </button>
                 </div>
               </div>

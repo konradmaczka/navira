@@ -64,7 +64,7 @@ export class AgentGraph implements OnModuleInit {
       tools: this.chatToolsFactory.createToursTools(),
       name: 'tours_agent',
       description:
-        'Queries the Navira tours database for package holiday offers (wycieczki) from Rainbow, Itaka, and TUI.',
+        'Queries the Navira tours database for package holiday offers from Rainbow, Itaka, and TUI.',
       prompt: getToursAgentPrompt(),
     });
 

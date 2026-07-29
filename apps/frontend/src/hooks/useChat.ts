@@ -16,16 +16,16 @@ type UiMessage = ChatMessage & {
 };
 
 const TOOL_LABELS: Record<string, string> = {
-  search_airports: 'Szukam lotnisk…',
-  search_flights: 'Szukam lotów…',
-  search_trip_itineraries: 'Planuję wycieczkę…',
-  find_route: 'Szukam trasy…',
-  web_search: 'Szukam w internecie…',
-  transfer_to_airports_agent: 'Sprawdzam lotniska…',
-  transfer_to_flights_agent: 'Sprawdzam loty…',
-  transfer_to_routing_agent: 'Planuję trasę…',
-  transfer_to_planner_agent: 'Planuję wycieczkę…',
-  transfer_to_general_agent: 'Szukam informacji…',
+  search_airports: 'Searching airports…',
+  search_flights: 'Searching flights…',
+  search_trip_itineraries: 'Planning trip…',
+  find_route: 'Finding route…',
+  web_search: 'Searching the web…',
+  transfer_to_airports_agent: 'Checking airports…',
+  transfer_to_flights_agent: 'Checking flights…',
+  transfer_to_routing_agent: 'Planning route…',
+  transfer_to_planner_agent: 'Planning trip…',
+  transfer_to_general_agent: 'Looking up info…',
 };
 
 const ACTIVE_SESSION_STORAGE_KEY = 'Navira:activeChatSessionId';
@@ -103,7 +103,7 @@ export function useChat(tripContext?: TripContext) {
       const loadedMessages = await fetchChatMessages(sessionId, signal);
       setMessages(loadedMessages);
     } catch {
-      setError('Nie udało się wczytać wiadomości');
+      setError('Failed to load messages');
       setMessages([]);
     } finally {
       setIsLoadingMessages(false);
@@ -142,7 +142,7 @@ export function useChat(tripContext?: TripContext) {
         }
       } catch {
         if (!controller.signal.aborted) {
-          setError('Nie udało się wczytać wątków');
+          setError('Failed to load threads');
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -182,7 +182,7 @@ export function useChat(tripContext?: TripContext) {
       setActiveSessionId(session.id);
       setMessages([]);
     } catch {
-      setError('Nie udało się utworzyć wątku');
+      setError('Failed to create thread');
     }
   }, [isStreaming]);
 
@@ -219,7 +219,7 @@ export function useChat(tripContext?: TripContext) {
         setActiveSessionId(createdSession.id);
         setMessages([]);
       } catch {
-        setError('Nie udało się usunąć wątku');
+        setError('Failed to delete thread');
       }
     },
     [activeSessionId, isStreaming, loadMessages, sessions],
@@ -257,7 +257,7 @@ export function useChat(tripContext?: TripContext) {
                 entry.id === assistantMessageId
                   ? {
                       ...entry,
-                      activeTool: TOOL_LABELS[name] ?? `Używam ${name}…`,
+                      activeTool: TOOL_LABELS[name] ?? `Using ${name}…`,
                     }
                   : entry,
               ),
@@ -295,8 +295,8 @@ export function useChat(tripContext?: TripContext) {
         if (!controller.signal.aborted) {
           setError(
             options.retry
-              ? 'Nie udało się ponowić odpowiedzi'
-              : 'Nie udało się wysłać wiadomości',
+              ? 'Failed to retry response'
+              : 'Failed to send message',
           );
           setMessages((current) =>
             current.filter((entry) => {

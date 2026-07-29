@@ -18,7 +18,7 @@ import {
 } from '../chat/graph/stream.utils';
 import type { GeoJsonFeatureCollection } from './offroad.types';
 
-const DEFAULT_SESSION_TITLE = 'Nowa trasa';
+const DEFAULT_SESSION_TITLE = 'New route';
 
 type OffroadSessionContext = {
   kind: 'offroad';

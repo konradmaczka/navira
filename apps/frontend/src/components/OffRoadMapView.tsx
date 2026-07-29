@@ -4,7 +4,7 @@ import type { LatLngBoundsExpression } from 'leaflet';
 import L from 'leaflet';
 import type { GeoJsonFeatureCollection } from '../api/offroad';
 
-type Waypoint = { lat: number; lon: number; label: 'Start' | 'Cel' };
+type Waypoint = { lat: number; lon: number; label: 'Start' | 'End' };
 
 type OffroadMapViewProps = {
   route: GeoJsonFeatureCollection | null;
@@ -18,46 +18,46 @@ type RouteFeatureProps = {
 };
 
 const SURFACE_LABELS: Record<string, string> = {
-  asphalt: 'asfalt',
-  concrete: 'beton',
-  paving_stones: 'kostka',
-  sett: 'kostka',
-  cobblestone: 'bruk',
-  chipseal: 'asfalt',
-  gravel: 'żwir / szuter',
-  fine_gravel: 'drobny żwir',
-  compacted: 'utwardzony szuter',
-  pebblestone: 'otoczaki',
-  dirt: 'ziemia',
-  ground: 'grunt',
-  earth: 'grunt',
-  unpaved: 'nieutwardzona',
-  sand: 'piasek',
-  grass: 'trawa',
-  grass_paver: 'trawa / geokrata',
-  mud: 'błoto',
-  rock: 'skała',
+  asphalt: 'asphalt',
+  concrete: 'concrete',
+  paving_stones: 'paving stones',
+  sett: 'sett',
+  cobblestone: 'cobblestone',
+  chipseal: 'chipseal',
+  gravel: 'gravel',
+  fine_gravel: 'fine gravel',
+  compacted: 'compacted gravel',
+  pebblestone: 'pebbles',
+  dirt: 'dirt',
+  ground: 'ground',
+  earth: 'earth',
+  unpaved: 'unpaved',
+  sand: 'sand',
+  grass: 'grass',
+  grass_paver: 'grass / paver',
+  mud: 'mud',
+  rock: 'rock',
 };
 
 const TRACKTYPE_LABELS: Record<string, string> = {
-  grade1: 'bardzo dobry (grade1)',
-  grade2: 'dobry (grade2)',
-  grade3: 'średni (grade3)',
-  grade4: 'słaby (grade4)',
-  grade5: 'bardzo słaby (grade5)',
+  grade1: 'very good (grade1)',
+  grade2: 'good (grade2)',
+  grade3: 'average (grade3)',
+  grade4: 'poor (grade4)',
+  grade5: 'very poor (grade5)',
 };
 
 const HIGHWAY_LABELS: Record<string, string> = {
-  track: 'droga polna / leśna',
-  path: 'ścieżka',
-  bridleway: 'szlak konny',
-  footway: 'chodnik / ścieżka',
-  residential: 'ulica osiedlowa',
-  unclassified: 'droga lokalna',
-  tertiary: 'droga powiatowa',
-  secondary: 'droga wojewódzka',
-  service: 'droga dojazdowa',
-  living_street: 'strefa zamieszkania',
+  track: 'track / dirt road',
+  path: 'path',
+  bridleway: 'bridleway',
+  footway: 'footway',
+  residential: 'residential',
+  unclassified: 'unclassified',
+  tertiary: 'tertiary',
+  secondary: 'secondary',
+  service: 'service',
+  living_street: 'living street',
 };
 
 function formatRouteTooltip(props: RouteFeatureProps): string {
@@ -67,20 +67,26 @@ function formatRouteTooltip(props: RouteFeatureProps): string {
   const highway = props.highway?.toLowerCase() ?? null;
 
   if (surface) {
-    lines.push(`Nawierzchnia: ${SURFACE_LABELS[surface] ?? surface}`);
+    lines.push(`Surface: ${SURFACE_LABELS[surface] ?? surface}`);
   } else if (highway) {
-    lines.push(`Nawierzchnia: ${highway === 'track' || highway === 'path' ? 'grunt / szuter (brak tagu)' : 'prawdopodobnie utwardzona'}`);
+    lines.push(
+      `Surface: ${
+        highway === 'track' || highway === 'path'
+          ? 'dirt / gravel (no surface tag)'
+          : 'likely paved'
+      }`,
+    );
   }
 
   if (tracktype) {
-    lines.push(`Stan: ${TRACKTYPE_LABELS[tracktype] ?? tracktype}`);
+    lines.push(`Condition: ${TRACKTYPE_LABELS[tracktype] ?? tracktype}`);
   }
 
   if (highway) {
-    lines.push(`Typ: ${HIGHWAY_LABELS[highway] ?? highway}`);
+    lines.push(`Type: ${HIGHWAY_LABELS[highway] ?? highway}`);
   }
 
-  return lines.join('<br/>') || 'Brak danych o odcinku';
+  return lines.join('<br/>') || 'No segment details';
 }
 
 function RouteFit({ route }: { route: GeoJsonFeatureCollection | null }) {
@@ -118,10 +124,10 @@ function MapContextMenu({
   return (
     <div className="offroad-map__context-menu" style={{ left: menu.x, top: menu.y }}>
       <button type="button" onClick={() => { onSetStart({ lat: menu.lat, lon: menu.lon }); setMenu(null); }}>
-        Ustaw jako start
+        Set as start
       </button>
       <button type="button" onClick={() => { onSetEnd({ lat: menu.lat, lon: menu.lon }); setMenu(null); }}>
-        Ustaw jako cel
+        Set as end
       </button>
     </div>
   );
@@ -135,7 +141,7 @@ const startIcon = L.divIcon({
 
 const endIcon = L.divIcon({
   className: '',
-  html: '<div class="offroad-map__waypoint offroad-map__waypoint--end">Cel</div>',
+  html: '<div class="offroad-map__waypoint offroad-map__waypoint--end">End</div>',
   iconAnchor: [24, 12],
 });
 
@@ -152,7 +158,7 @@ export function OffroadMapView({ route, onWaypointSet }: OffroadMapViewProps) {
 
   const handleSetEnd = useCallback(
     (point: { lat: number; lon: number }) => {
-      setWaypoints((prev) => [...prev.filter((w) => w.label !== 'Cel'), { ...point, label: 'Cel' }]);
+      setWaypoints((prev) => [...prev.filter((w) => w.label !== 'End'), { ...point, label: 'End' }]);
       onWaypointSet?.('end', point);
     },
     [onWaypointSet],
@@ -168,7 +174,7 @@ export function OffroadMapView({ route, onWaypointSet }: OffroadMapViewProps) {
   }, []);
 
   const startWp = waypoints.find((w) => w.label === 'Start');
-  const endWp = waypoints.find((w) => w.label === 'Cel');
+  const endWp = waypoints.find((w) => w.label === 'End');
 
   return (
     <div className="offroad-map">

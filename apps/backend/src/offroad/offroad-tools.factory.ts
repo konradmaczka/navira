@@ -46,7 +46,7 @@ export class OffroadToolsFactory {
 
         if (!results.length) {
           return JSON.stringify({
-            error: `Nie znaleziono lokalizacji: ${name}`,
+            error: `Location not found: ${name}`,
           });
         }
 
@@ -66,7 +66,7 @@ export class OffroadToolsFactory {
         schema: z.object({
           name: z
             .string()
-            .describe('Place name, e.g. "Kraków", "Gibraltar", "Zakopane"'),
+            .describe('Place name, e.g. "Krakow", "Gibraltar", "Zakopane"'),
         }),
       },
     );
@@ -84,7 +84,7 @@ export class OffroadToolsFactory {
           return JSON.stringify({
             found: false,
             message:
-              'Nie udało się wyznaczyć ciągłej trasy w sieci offroad między tymi punktami (graf może być niespójny albo punkty są poza zaimportowanym obszarem).',
+              'Could not find a continuous offroad route between these points (the graph may be disconnected, or the points are outside the imported area).',
           });
         }
 
@@ -99,13 +99,13 @@ export class OffroadToolsFactory {
           segmentCount: result.segmentCount,
           surfaceBreakdown: result.surfaceBreakdown,
           route: result.route,
-          message: `Wyznaczono trasę: ${result.distanceKm} km, ~${result.durationEstimateMin} min, ${result.segmentCount} odcinków. Udział nawierzchni: ${surfaceSummary}.`,
+          message: `Route planned: ${result.distanceKm} km, ~${result.durationEstimateMin} min, ${result.segmentCount} segments. Surface mix: ${surfaceSummary}.`,
         });
       },
       {
         name: 'plan_offroad_route',
         description:
-          'Plans an offroad route between two GPS coordinates using the road network database (unpaved roads, tracks, gravel paths). Returns GeoJSON route with distance, estimated duration, and surfaceBreakdown percentages (asfalt/szuter/grunt/…).',
+          'Plans an offroad route between two GPS coordinates using the road network database (unpaved roads, tracks, gravel paths). Returns GeoJSON route with distance, estimated duration, and surfaceBreakdown percentages (asphalt/gravel/dirt/…).',
         schema: z.object({
           startLat: z.number().describe('Start latitude (decimal degrees)'),
           startLon: z.number().describe('Start longitude (decimal degrees)'),
@@ -129,12 +129,12 @@ export class OffroadToolsFactory {
           return JSON.stringify({ error: 'Invalid route GeoJSON' });
         }
 
-        const gpx = this.gpxService.toGpx(route, routeName ?? 'Trasa offroad');
+        const gpx = this.gpxService.toGpx(route, routeName ?? 'Offroad route');
 
         return JSON.stringify({
           gpxContent: gpx,
           message:
-            'Plik GPX wygenerowany. Użytkownik może go pobrać przyciskiem na mapie.',
+            'GPX file generated. The user can download it with the button on the map.',
         });
       },
       {
@@ -150,7 +150,7 @@ export class OffroadToolsFactory {
           routeName: z
             .string()
             .optional()
-            .describe('Name for the GPX track, default "Trasa offroad"'),
+            .describe('Name for the GPX track, default "Offroad route"'),
         }),
       },
     );

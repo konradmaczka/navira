@@ -17,9 +17,9 @@ type UiMessage = OffroadChatMessage & {
 };
 
 const TOOL_LABELS: Record<string, string> = {
-  geocode_location: 'Szukam lokalizacji…',
-  plan_offroad_route: 'Wyznaczam trasę…',
-  export_route_gpx: 'Generuję GPX…',
+  geocode_location: 'Looking up location…',
+  plan_offroad_route: 'Planning route…',
+  export_route_gpx: 'Generating GPX…',
 };
 
 const STORAGE_KEY = 'Navira:activeOffroadSessionId';
@@ -60,7 +60,7 @@ export function useOffroadChat() {
       setMessages(loaded.messages);
       setActiveRoute(loaded.route);
     } catch {
-      setError('Nie udało się wczytać wiadomości');
+      setError('Failed to load messages');
       setMessages([]);
       setActiveRoute(null);
     } finally {
@@ -96,7 +96,7 @@ export function useOffroadChat() {
         if (resolved) await loadMessages(resolved, controller.signal);
         else setActiveRoute(null);
       } catch {
-        if (!controller.signal.aborted) setError('Nie udało się wczytać wątków');
+        if (!controller.signal.aborted) setError('Failed to load threads');
       } finally {
         if (!controller.signal.aborted) setIsLoadingSessions(false);
       }
@@ -126,7 +126,7 @@ export function useOffroadChat() {
       setMessages([]);
       setActiveRoute(null);
     } catch {
-      setError('Nie udało się utworzyć wątku');
+      setError('Failed to create thread');
     }
   }, [isStreaming]);
 
@@ -156,7 +156,7 @@ export function useOffroadChat() {
         setMessages([]);
         setActiveRoute(null);
       } catch {
-        setError('Nie udało się usunąć wątku');
+        setError('Failed to delete thread');
       }
     },
     [activeSessionId, isStreaming, loadMessages, sessions],
@@ -191,7 +191,7 @@ export function useOffroadChat() {
             setMessages((prev) =>
               prev.map((m) =>
                 m.id === assistantMessageId
-                  ? { ...m, activeTool: TOOL_LABELS[name] ?? `Używam ${name}…` }
+                  ? { ...m, activeTool: TOOL_LABELS[name] ?? `Using ${name}…` }
                   : m,
               ),
             );
@@ -223,7 +223,7 @@ export function useOffroadChat() {
         });
       } catch {
         if (!controller.signal.aborted) {
-          setError('Nie udało się wysłać wiadomości');
+          setError('Failed to send message');
           setMessages((prev) =>
             prev.filter(
               (m) =>
@@ -312,7 +312,7 @@ export function useOffroadChat() {
     if (!sessionId) return;
 
     void clearOffroadSessionRoute(sessionId).catch(() => {
-      setError('Nie udało się usunąć trasy');
+      setError('Failed to clear route');
     });
   }, []);
 

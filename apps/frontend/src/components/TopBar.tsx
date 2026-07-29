@@ -29,13 +29,13 @@ export function TopBar({
   return (
     <header className="top-bar">
       <label className="top-bar__field">
-        <span className="top-bar__label">Miejsce startu</span>
+        <span className="top-bar__label">Departure</span>
         <select
           className="top-bar__input"
           value={startLocation}
           onChange={(e) => onStartLocationChange(e.target.value)}
         >
-          <option value="">Wybierz lotnisko</option>
+          <option value="">Select airport</option>
           {airports.map((airport) => (
             <option key={airport.id} value={airport.ident}>
               {airport.name}
@@ -45,7 +45,7 @@ export function TopBar({
         </select>
       </label>
       <label className="top-bar__field">
-        <span className="top-bar__label">Data startu</span>
+        <span className="top-bar__label">Start date</span>
         <input
           className="top-bar__input"
           type="date"
@@ -54,7 +54,7 @@ export function TopBar({
         />
       </label>
       <label className="top-bar__field">
-        <span className="top-bar__label">Data powrotu</span>
+        <span className="top-bar__label">Return date</span>
         <input
           className="top-bar__input"
           type="date"
